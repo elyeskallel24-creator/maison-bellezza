@@ -1,0 +1,5 @@
+﻿dist-cf/
+assets/maison-bellezza-clip-4k-master.mp4
+__pycache__/
+*.tmp
+.wrangler/

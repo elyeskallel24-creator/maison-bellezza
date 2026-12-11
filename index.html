@@ -1,0 +1,1176 @@
+﻿<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e0d0b" />
+  <meta name="description" content="Maison Bellezza, maison d'hôtes privée et sanctuaire thermal au cœur des Alpes italo-suisses. Réservation de suites, bains alpins et table gastronomique." />
+  <title>Maison Bellezza | Sanctuaire Alpin &amp; Maison d'Hôtes</title>
+
+  <link rel="preload" as="image" href="assets/hero-poster-mobile.jpg" media="(max-width: 767px)" />
+  <link rel="preload" as="image" href="assets/hero-poster.jpg" media="(min-width: 768px)" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #0e0d0b;
+      --bg-espresso: #161411;
+      --bg-alabaster: #f5f1ea;
+      --bg-stone: #ebe4d8;
+      --ink-light: #f7f4ee;
+      --ink-muted-light: rgba(247, 244, 238, 0.72);
+      --ink-dark: #191714;
+      --ink-muted-dark: #5c564d;
+      --gold: #c6a87c;
+      --gold-deep: #9e7f52;
+      --hairline-light: rgba(247, 244, 238, 0.16);
+      --hairline-dark: rgba(25, 23, 20, 0.12);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-obsidian);
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    body {
+      overflow-x: clip;
+      background-color: var(--bg-obsidian);
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Navigation */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.45s var(--ease-spring), padding 0.45s var(--ease-spring), border-color 0.45s var(--ease-spring);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.scrolled {
+      background-color: rgba(14, 13, 11, 0.88);
+      border-bottom-color: var(--hairline-light);
+      padding: 0.8rem 1.25rem;
+    }
+
+    @supports (backdrop-filter: blur(12px)) {
+      .site-header.scrolled {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+    }
+
+    .brand-mark {
+      text-decoration: none;
+      color: var(--ink-light);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .brand-mark .title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark .sub {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 0.2rem;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-muted-light);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .btn-reserve-nav {
+      background: rgba(198, 168, 124, 0.14);
+      border: 1px solid var(--gold);
+      color: var(--ink-light);
+      padding: 0.6rem 1.05rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.35s var(--ease-spring), color 0.35s var(--ease-spring), transform 0.35s var(--ease-spring);
+    }
+
+    .btn-reserve-nav:hover, .btn-reserve-nav:active {
+      background: var(--gold);
+      color: var(--bg-obsidian);
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section with Zero-Glitch Adaptive Video */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      padding: 6.5rem 1.25rem 3.25rem;
+      background-color: var(--bg-obsidian);
+      background-image: url('assets/hero-poster-mobile.jpg');
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        background-image: url('assets/hero-poster.jpg');
+        align-items: center;
+        padding: 7rem 3.5rem 4rem;
+      }
+      .site-header {
+        padding: 1.35rem 3.5rem;
+      }
+      .site-header.scrolled {
+        padding: 0.95rem 3.5rem;
+      }
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 0.9s var(--ease-spring);
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    .hero-video.is-ready {
+      opacity: 1;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(14, 13, 11, 0.42) 0%,
+        rgba(14, 13, 11, 0.28) 45%,
+        rgba(14, 13, 11, 0.88) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 44rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 1.75rem;
+      height: 1px;
+      background-color: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.65rem, 8.5vw, 5.2rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      color: var(--ink-light);
+      margin-bottom: 1.15rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: #ead8bc;
+    }
+
+    .hero p {
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      color: var(--ink-muted-light);
+      max-width: 34rem;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background-color: var(--gold);
+      color: var(--bg-obsidian);
+      border: 1px solid var(--gold);
+      padding: 0.95rem 1.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.35s var(--ease-spring), background-color 0.35s var(--ease-spring);
+    }
+
+    .btn-primary:hover {
+      background-color: #d7bc93;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background-color: rgba(14, 13, 11, 0.45);
+      color: var(--ink-light);
+      border: 1px solid var(--hairline-light);
+      padding: 0.95rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      background-color: rgba(198, 168, 124, 0.12);
+    }
+
+    /* Sections */
+    .section-light {
+      background-color: var(--bg-alabaster);
+      color: var(--ink-dark);
+      padding: 4.5rem 1.25rem;
+    }
+
+    .section-dark {
+      background-color: var(--bg-espresso);
+      color: var(--ink-light);
+      padding: 4.5rem 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .section-light, .section-dark {
+        padding: 7rem 3.5rem;
+      }
+    }
+
+    .container {
+      max-width: 76rem;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      max-width: 40rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 5.5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-head p {
+      font-size: 0.98rem;
+      font-weight: 300;
+    }
+
+    .section-light .section-head p {
+      color: var(--ink-muted-dark);
+    }
+
+    .section-dark .section-head p {
+      color: var(--ink-muted-light);
+    }
+
+    /* Scroll Reveal Motion (GPU Composited) */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      transition: opacity 0.85s var(--ease-spring), transform 0.85s var(--ease-spring);
+      will-change: opacity, transform;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Editorial Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .split-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 4rem;
+      }
+    }
+
+    .media-frame {
+      position: relative;
+      border-radius: 1.15rem;
+      overflow: hidden;
+      background-color: var(--bg-stone);
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 24px 50px -20px rgba(25, 23, 20, 0.22);
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.1s var(--ease-spring);
+    }
+
+    .media-frame:hover img {
+      transform: scale(1.04);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--gold-deep);
+      line-height: 1.1;
+    }
+
+    .stat-item span {
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted-dark);
+    }
+
+    /* Cards Grid (Suites & Experiences) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (min-width: 720px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1040px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .exp-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--hairline-light);
+      border-radius: 1.15rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.5s var(--ease-spring), border-color 0.4s ease;
+    }
+
+    .exp-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(198, 168, 124, 0.55);
+    }
+
+    .exp-card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: #211e1a;
+      cursor: pointer;
+    }
+
+    .exp-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease-spring);
+    }
+
+    .exp-card:hover .exp-card-media img {
+      transform: scale(1.05);
+    }
+
+    .badge-tag {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+      background: rgba(14, 13, 11, 0.78);
+      color: var(--gold);
+      border: 1px solid rgba(198, 168, 124, 0.35);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .exp-card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .exp-card-body h3 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      margin-bottom: 0.45rem;
+      color: var(--ink-light);
+    }
+
+    .exp-card-body p {
+      font-size: 0.9rem;
+      color: var(--ink-muted-light);
+      font-weight: 300;
+      margin-bottom: 1.35rem;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--hairline-light);
+    }
+
+    .price-note {
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .btn-card {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--ink-light);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .btn-card:hover {
+      background: var(--gold);
+      color: var(--bg-obsidian);
+    }
+
+    /* Interactive Lookbook Gallery (All 8 Photos) */
+    /* Single-Photo Scroll Stage (Mobile-First) */
+    /* Single-Photo Scroll Stage (Sticky-Safe & Instant Images) */
+    .gallery-scroll-deck { position: relative; }
+    .gallery-sticky { position: sticky; top: 5.2rem; min-height: calc(100svh - 6rem); display: flex; flex-direction: column; justify-content: center; gap: 0.9rem; z-index: 2; }
+    .gallery-stage { position: relative; width: 100%; max-width: 25rem; margin: 0 auto; aspect-ratio: 4 / 5; max-height: 60svh; border-radius: 1.25rem; overflow: hidden; background-color: var(--bg-stone); border: 1px solid var(--hairline-dark); box-shadow: 0 24px 48px -20px rgba(25, 23, 20, 0.28); }
+    @media (min-width: 768px) { .gallery-stage { max-width: 30rem; max-height: 64svh; } }
+    .gallery-slide { position: absolute; inset: 0; opacity: 0; transform: translate3d(0, 28px, 0) scale(0.96); transition: opacity 0.55s var(--ease-spring), transform 0.65s var(--ease-spring); will-change: opacity, transform; pointer-events: none; z-index: 0; }
+    .gallery-slide.is-prev { opacity: 0.25; transform: translate3d(0, -16px, 0) scale(1.03); filter: grayscale(1) blur(2px); z-index: 1; }
+    .gallery-slide.is-active { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: none; z-index: 3; }
+    .gallery-slide img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-hud { width: 100%; max-width: 25rem; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    @media (min-width: 768px) { .gallery-hud { max-width: 30rem; } }
+    .gallery-counter { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 500; color: var(--ink-dark); white-space: nowrap; }
+    .gallery-active-title { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted-dark); text-align: right; }
+    .gallery-steps { position: relative; z-index: 1; margin-top: -58svh; pointer-events: none; }
+    .gallery-step { height: 62svh; }
+    .gallery-step:last-child { height: 35svh; }
+
+    /* Narrow-Viewport (320px+) Form & Header Containment */
+    .site-header { gap: 0.5rem; }
+    .brand-mark { min-width: 0; }
+    .btn-reserve-nav { flex-shrink: 0; }
+    @media (max-width: 420px) {
+      .site-header { padding: 0.85rem 0.9rem; }
+      .brand-mark .title { font-size: 1.15rem; letter-spacing: 0.1em; }
+      .brand-mark .sub { font-size: 0.55rem; letter-spacing: 0.18em; }
+      .btn-reserve-nav { padding: 0.5rem 0.8rem; font-size: 0.66rem; letter-spacing: 0.12em; }
+      .booking-box { padding: 1.35rem 0.95rem; }
+    }
+    .form-grid > *, .field, .field input, .field select, .field textarea {
+      min-width: 0;
+      max-width: 100%;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+    }
+    /* Concierge Booking Section */
+    .booking-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--hairline-light);
+      border-radius: 1.35rem;
+      padding: 1.75rem 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .booking-box {
+        padding: 3rem;
+      }
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 768px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .field label {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .field input, .field select, .field textarea {
+      background: rgba(14, 13, 11, 0.7);
+      border: 1px solid var(--hairline-light);
+      border-radius: 0.75rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .booking-confirm {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1.15rem 1.25rem;
+      border-radius: 0.85rem;
+      background: rgba(198, 168, 124, 0.14);
+      border: 1px solid var(--gold);
+      color: var(--ink-light);
+      font-size: 0.92rem;
+    }
+
+    .booking-confirm.visible {
+      display: block;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-obsidian);
+      color: var(--ink-muted-light);
+      padding: 3.5rem 1.25rem 2.5rem;
+      border-top: 1px solid var(--hairline-light);
+      font-size: 0.85rem;
+    }
+
+    @media (min-width: 768px) {
+      .site-footer {
+        padding: 4rem 3.5rem 3rem;
+      }
+    }
+
+    .footer-inner {
+      max-width: 76rem;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(10, 9, 8, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 48rem;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox-inner img {
+      max-height: 76svh;
+      width: auto;
+      margin: 0 auto 1rem;
+      border-radius: 0.85rem;
+      border: 1px solid var(--hairline-light);
+    }
+
+    .lightbox-caption {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--ink-light);
+      margin-bottom: 1rem;
+    }
+
+    .lightbox-close {
+      background: var(--gold);
+      color: var(--bg-obsidian);
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+  </style>
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <a href="#accueil" class="brand-mark" aria-label="Maison Bellezza Accueil">
+      <span class="title">Maison Bellezza</span>
+      <span class="sub">Sanctuaire Alpin &amp; Spa</span>
+    </a>
+
+    <nav aria-label="Navigation principale">
+      <ul class="nav-links">
+        <li><a href="#esprit">L'Esprit</a></li>
+        <li><a href="#experiences">Suites &amp; Soins</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#reservation">Rendez-vous</a></li>
+      </ul>
+    </nav>
+
+    <button type="button" class="btn-reserve-nav" data-open-booking="Séjour Privé &amp; Spa">Réserver</button>
+  </header>
+
+  <main id="accueil">
+    <section class="hero" aria-label="Présentation Maison Bellezza">
+      <video
+        id="heroVideo"
+        class="hero-video"
+        muted
+        loop
+        playsinline
+        webkit-playsinline
+        preload="metadata"
+        poster="assets/hero-poster-mobile.jpg"
+        aria-hidden="true"
+      ></video>
+      <div class="hero-scrim"></div>
+
+      <div class="hero-content reveal in-view">
+        <span class="eyebrow">Alta Valtellina · Engadine</span>
+        <h1>L'art rare du calme <em>et de la beauté alpine.</em></h1>
+        <p>
+          Perchée face aux cimes enneigées entre l'Italie et la Suisse, Maison Bellezza réunit huit suites confidentielles, des bains thermaux en pierre naturelle et une maison de soins sur mesure.
+        </p>
+        <div class="hero-actions">
+          <a href="#reservation" class="btn-primary">Prendre rendez-vous</a>
+          <a href="#experiences" class="btn-ghost">Découvrir la maison</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="esprit" class="section-light">
+      <div class="container split-grid">
+        <div class="media-frame reveal">
+          <img
+            src="assets/1.jpg"
+            alt="Salon panoramique et petit déjeuner face aux sommets enneigés à Maison Bellezza"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow" style="color: var(--gold-deep);">Maison d'Hôtes Confidentielle</span>
+          <h2 style="font-family: var(--font-serif); font-size: clamp(2.15rem, 5vw, 3.4rem); font-weight: 400; line-height: 1.1; margin-bottom: 1.15rem;">
+            Une architecture de bois brut, de lumière pure et de silence.
+          </h2>
+          <p style="color: var(--ink-muted-dark); font-weight: 300; margin-bottom: 1.1rem;">
+            Inspirée des demeures historiques de l'Engadine et des refuges italiens de haute montagne, chaque pièce privilégie le mélèze brossé, le lin naturel et des baies ouvertes sur l'horizon alpin.
+          </p>
+          <p style="color: var(--ink-muted-dark); font-weight: 300;">
+            Que vous veniez pour une retraite thermale de quelques jours ou un soin signature à l'après-midi, notre conciergerie orchestre chaque instant selon votre rythme.
+          </p>
+
+          <div class="stats-row">
+            <div class="stat-item">
+              <strong>1 940 m</strong>
+              <span>Altitude pure</span>
+            </div>
+            <div class="stat-item">
+              <strong>38 °C</strong>
+              <span>Source thermale</span>
+            </div>
+            <div class="stat-item">
+              <strong>8 Suites</strong>
+              <span>Accueil privé</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiences" class="section-dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Suites, Thermes &amp; Table</span>
+          <h2>Expériences &amp; rituels sur rendez-vous</h2>
+          <p>
+            Sélectionnez une suite ou un rituel thermal pour préparer votre venue. Chaque réservation est confirmée personnellement par notre équipe.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="exp-card reveal">
+            <div class="exp-card-media">
+              <img src="assets/7.jpg" alt="Suite Belvédère en bois sculpté avec lit double et vue montagne" loading="eager" decoding="async" />
+              <span class="badge-tag">Hébergement</span>
+            </div>
+            <div class="exp-card-body">
+              <h3>Suite Belvédère</h3>
+              <p>
+                Bois de mélèze centenaire, lumière rasante, cheminée privée et terrasse suspendue au-dessus des sapins.
+              </p>
+              <div class="card-footer">
+                <span class="price-note">À partir de 680 € / nuit</span>
+                <button type="button" class="btn-card" data-open-booking="Suite Belvédère">Réserver</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-card reveal">
+            <div class="exp-card-media">
+              <img src="assets/8.jpg" alt="Bassin thermal extérieur chauffé avec plateau gourmand face aux montagnes" loading="eager" decoding="async" />
+              <span class="badge-tag">Spa &amp; Thermes</span>
+            </div>
+            <div class="exp-card-body">
+              <h3>Bains Thermaux &amp; Soins</h3>
+              <p>
+                Immersion en eau minérale chaude à ciel ouvert, enveloppement aux plantes alpines et massage facial liftant.
+              </p>
+              <div class="card-footer">
+                <span class="price-note">Séance privée · 2h30</span>
+                <button type="button" class="btn-card" data-open-booking="Bains Thermaux &amp; Soins">Réserver</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="exp-card reveal">
+            <div class="exp-card-media">
+              <img src="assets/2.jpg" alt="Dégustation gastronomique en terrasse face aux sommets enneigés" loading="eager" decoding="async" />
+              <span class="badge-tag">Gastronomie</span>
+            </div>
+            <div class="exp-card-body">
+              <h3>Table des Cimes</h3>
+              <p>
+                Cuisine botanique et produits d'alpage servis sur la terrasse panoramique ou au coin du feu en soirée.
+              </p>
+              <div class="card-footer">
+                <span class="price-note">Déjeuner &amp; Dîner privé</span>
+                <button type="button" class="btn-card" data-open-booking="Table des Cimes">Réserver</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="galerie" class="section-light">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" style="color: var(--gold-deep);">Carnet Visuel</span>
+          <h2>Instant d'altitude à Maison Bellezza</h2>
+          <p>
+            Touchez une photographie pour l'afficher en plein écran. Toutes les images sont optimisées pour un chargement fluide sur mobile.
+          </p>
+        </div>
+
+        <div class="gallery-scroll-deck" id="galleryDeck">
+          <div class="gallery-sticky">
+            <div class="gallery-stage">
+              <figure class="gallery-slide is-active" data-title="Le Grand Salon du Matin"><img src="assets/1.jpg" alt="Salon panoramique du matin face aux montagnes" loading="eager" decoding="async" /></figure>
+              <figure class="gallery-slide" data-title="Terrasse Panorama et Saveurs"><img src="assets/2.jpg" alt="Dégustation face aux cimes enneigées" loading="eager" decoding="async" /></figure>
+              <figure class="gallery-slide" data-title="L'Heure Bleue au Chalet"><img src="assets/3.jpg" alt="Chalet illuminé dans la neige au crépuscule" loading="eager" decoding="async" /></figure>
+              <figure class="gallery-slide" data-title="Déjeuner au Soleil d'Hiver"><img src="assets/4.jpg" alt="Table en plein air sous le soleil alpin" loading="eager" decoding="async" /></figure>
+              <figure class="gallery-slide" data-title="Loggia Privée sur la Vallée"><img src="assets/5.jpg" alt="Table intime ouverte sur la vallée alpine" loading="eager" decoding="async" /></figure>
+              <figure class="gallery-slide" data-title="Source Extérieure d'Été et Hiver"><img src="assets/6.jpg" alt="Bassin thermal entouré de mélèzes" loading="eager" decoding="async" /></figure>
+              <figure class="gallery-slide" data-title="Chambre Signature en Bois Brut"><img src="assets/7.jpg" alt="Suite en bois naturel avec vue" loading="eager" decoding="async" /></figure>
+              <figure class="gallery-slide" data-title="Rituel Flottant au Crépuscule"><img src="assets/8.jpg" alt="Bassin thermal face aux montagnes dorées" loading="eager" decoding="async" /></figure>
+            </div>
+            <div class="gallery-hud">
+              <span class="gallery-counter" id="galleryCounter">01 / 08</span>
+              <span class="gallery-active-title" id="galleryTitle">Le Grand Salon du Matin</span>
+            </div>
+          </div>
+          <div class="gallery-steps" aria-hidden="true">
+            <div class="gallery-step"></div><div class="gallery-step"></div><div class="gallery-step"></div><div class="gallery-step"></div>
+            <div class="gallery-step"></div><div class="gallery-step"></div><div class="gallery-step"></div><div class="gallery-step"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservation" class="section-dark">
+      <div class="container">
+        <div class="booking-box reveal">
+          <div class="section-head" style="margin-bottom: 2rem;">
+            <span class="eyebrow">Conciergerie &amp; Rendez-vous</span>
+            <h2>Planifier votre séjour ou votre soin</h2>
+            <p>
+              Indiquez la prestation souhaitée et la date envisagée. Notre conciergerie vous répond sous deux heures.
+            </p>
+          </div>
+
+          <form id="bookingForm" class="form-grid">
+            <div class="field">
+              <label for="guestName">Nom complet</label>
+              <input id="guestName" name="guestName" type="text" placeholder="Camille Laurent" required />
+            </div>
+
+            <div class="field">
+              <label for="guestContact">Téléphone ou WhatsApp</label>
+              <input id="guestContact" name="guestContact" type="tel" placeholder="+41 79 000 00 00" required />
+            </div>
+
+            <div class="field">
+              <label for="experienceSelect">Expérience souhaitée</label>
+              <select id="experienceSelect" name="experienceSelect">
+                <option value="Suite Belvédère">Suite Belvédère (Séjour)</option>
+                <option value="Bains Thermaux &amp; Soins">Bains Thermaux &amp; Soins Signature</option>
+                <option value="Table des Cimes">Table des Cimes (Gastronomie)</option>
+                <option value="Privatisation Complète">Privatisation &amp; Retraite Sur Mesure</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="visitDate">Date souhaitée</label>
+              <input id="visitDate" name="visitDate" type="date" required />
+            </div>
+
+            <div class="field form-full">
+              <label for="guestNotes">Notes ou préférences particulières</label>
+              <textarea id="guestNotes" name="guestNotes" rows="3" placeholder="Heure d'arrivée souhaitée, soin du visage, allergies ou demande spéciale..."></textarea>
+            </div>
+
+            <div class="form-full">
+              <button type="submit" class="btn-primary" style="width: 100%; max-width: 22rem;">Confirmer la demande</button>
+            </div>
+          </form>
+
+          <div id="bookingConfirm" class="booking-confirm" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="font-family: var(--font-serif); font-size: 1.25rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-light); font-weight: 500;">Maison Bellezza</strong>
+        <p style="margin-top: 0.35rem;">Via delle Cime 14, Alta Valtellina · Frontière Italo-Suisse</p>
+      </div>
+      <div>
+        <p>Conciergerie privée · +39 0342 90 18 40 · conciergerie@maisonbellezza.ch</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu photographique">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+      <button type="button" id="lightboxClose" class="lightbox-close">Fermer</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Adaptive Zero-Glitch Background Video Loader
+      var video = document.getElementById('heroVideo');
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      var saveData = conn && conn.saveData;
+      var slowNet = conn && (conn.effectiveType === 'slow-2g' || conn.effectiveType === '2g');
+
+      if (video && !prefersReduced && !saveData && !slowNet) {
+        var isDesktop = window.innerWidth >= 768;
+        video.poster = isDesktop ? 'assets/hero-poster.jpg' : 'assets/hero-poster-mobile.jpg';
+        video.src = isDesktop ? 'assets/hero-bg-desktop.mp4' : 'assets/hero-bg-mobile.mp4';
+
+        video.addEventListener('canplay', function () {
+          video.classList.add('is-ready');
+          var playPromise = video.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {});
+          }
+        }, { once: true });
+
+        // Pause video when scrolled out of viewport to save CPU/battery on low-tier devices
+        if ('IntersectionObserver' in window) {
+          var videoObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                video.play().catch(function () {});
+              } else {
+                video.pause();
+              }
+            });
+          }, { threshold: 0.15 });
+          videoObserver.observe(video);
+        }
+      }
+
+      // 2. Sticky Header State
+      var header = document.getElementById('siteHeader');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 40) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }, { passive: true });
+
+      // 3. Smooth Scroll Reveal Observer
+      var reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+        reveals.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        reveals.forEach(function (el) {
+          el.classList.add('in-view');
+        });
+      }
+
+      // 4. Single-Photo Scroll Progression (Eager Pre-Decoded + rAF Driven)
+      var deck = document.getElementById('galleryDeck');
+      var slides = document.querySelectorAll('.gallery-slide');
+      var steps = document.querySelectorAll('.gallery-step');
+      var counterEl = document.getElementById('galleryCounter');
+      var titleEl = document.getElementById('galleryTitle');
+      var currentIdx = -1;
+      var galTicking = false;
+
+      slides.forEach(function (slide) {
+        var img = slide.querySelector('img');
+        if (img && typeof img.decode === 'function') {
+          img.decode().catch(function () {});
+        }
+      });
+
+      function setActiveSlide(nextIdx) {
+        if (nextIdx === currentIdx || nextIdx < 0 || nextIdx >= slides.length) return;
+        currentIdx = nextIdx;
+        slides.forEach(function (slide, i) {
+          slide.classList.remove('is-active', 'is-prev');
+          if (i === nextIdx) {
+            slide.classList.add('is-active');
+          } else if (i === nextIdx - 1) {
+            slide.classList.add('is-prev');
+          }
+        });
+        if (counterEl) counterEl.textContent = ('0' + (nextIdx + 1)).slice(-2) + ' / ' + ('0' + slides.length).slice(-2);
+        if (titleEl && slides[nextIdx]) titleEl.textContent = slides[nextIdx].getAttribute('data-title') || '';
+      }
+
+      function updateDeckStep() {
+        galTicking = false;
+        if (!deck || !steps.length) return;
+        var anchorY = window.innerHeight * 0.48;
+        var chosen = 0;
+        for (var i = 0; i < steps.length; i++) {
+          if (steps[i].getBoundingClientRect().top <= anchorY) chosen = i; else break;
+        }
+        setActiveSlide(chosen);
+      }
+
+      if (slides.length && steps.length) {
+        window.addEventListener('scroll', function () {
+          if (!galTicking) { galTicking = true; window.requestAnimationFrame(updateDeckStep); }
+        }, { passive: true });
+        updateDeckStep();
+      }
+      // 5. Direct Booking Pre-fill & Instant Confirmation
+      var expSelect = document.getElementById('experienceSelect');
+      document.querySelectorAll('[data-open-booking]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var choice = btn.getAttribute('data-open-booking');
+          if (expSelect && choice) {
+            for (var i = 0; i < expSelect.options.length; i++) {
+              if (expSelect.options[i].value === choice) {
+                expSelect.selectedIndex = i;
+                break;
+              }
+            }
+          }
+          document.getElementById('reservation').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      var bookingForm = document.getElementById('bookingForm');
+      var bookingConfirm = document.getElementById('bookingConfirm');
+      bookingForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('guestName').value.trim();
+        var exp = expSelect.value;
+        var date = document.getElementById('visitDate').value;
+        bookingConfirm.textContent = 'Merci ' + name + '. Votre demande pour « ' + exp + ' » le ' + date + ' a bien été transmise à notre conciergerie privée.';
+        bookingConfirm.classList.add('visible');
+        bookingForm.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
